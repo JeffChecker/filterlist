@@ -22,3 +22,39 @@ analytics.disneyplus.com
 doubleclick.net
 googleadservices.com
 googlesyndication.com
+
+# 2026-12-06: gezielte Amazon Videoanzeigen, OTT-Werbung und TV-Telemetrie.
+# Quelle: https://github.com/hagezi/dns-blocklists (GPL-3.0)
+# Keine neuen Sperren fuer Update-, Anmelde-, DRM- oder gemeinsame Video-CDNs.
+video-ads.a2z.com
+adserver.pubtech.amazon.dev
+ads-setu-proxy.amazon.com
+ads-setu-proxy-fe.amazon.com
+aax-eu-ott.amazon-adsystem.com
+aax-eu-ott-events.amazon-adsystem.com
+aax-ott.amazon-adsystem.com
+aax-ott.amazon-adsystem.amazon.com
+aax-ott-sdk.amazon-adsystem.com
+aax-ott-sdk.amazon-adsystem.amazon.com
+aax-ott-c2s.amazon-adsystem.com
+aax-us-east-ott.amazon-adsystem.com
+aax-us-west-ott.amazon-adsystem.com
+aax-us-west-ott-events.amazon-adsystem.com
+aax-us-east-1-ott.amazon-adsystem.amazon.com
+aax-us-ott.amazon-adsystem.amazon.com
+aax-eu.amazon-adsystem.com
+aax-us.amazon-adsystem.com
+aax-fe.amazon-adsystem.com
+aax-us-east.amazon-adsystem.com
+aax.amazon-adsystem.com
+mads.amazon-adsystem.com
+sponsored-ads-eu.amazon-adsystem.com
+sponsored-ads-euc-1.amazon-adsystem.com
+sponsored-ads-eu-south-2.amazon-adsystem.com
+sponsored-ads-na.amazon-adsystem.com
+sponsored-ads-eu.amazon.de
+sponsored-ads.amazon.de
+insights.video.a2z.com
+minerva.devices.a2z.com
+notify.firetv.bugsnag.appstore.a2z.com
+bugs.firebat.prime-video.amazon.dev
