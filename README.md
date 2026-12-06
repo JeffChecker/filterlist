@@ -1,6 +1,6 @@
 # Filterliste fuer FRITZ!Box
 
-Ausgewogene DNS Sperrliste gegen normale Werbung, Tracking, Telemetrie und uebliche schadhafte Werbeziele. Die Datei ist fuer die neue DNS Filterfunktion in FRITZ!OS 8.40 / 8.50 und kompatible DNS Filter konzipiert.
+Verschaerfte DNS Sperrliste gegen normale Werbung, Tracking, Telemetrie und uebliche schadhafte Werbeziele. Die Datei ist fuer die neue DNS Filterfunktion in FRITZ!OS 8.40 / 8.50 und kompatible DNS Filter konzipiert.
 
 ## Unveraenderte Filteradresse
 
@@ -16,26 +16,27 @@ Der Dateiname und die RAW URL bleiben bestehen. Eine FRITZ!Box, die die Liste be
 * Analytik, Telemetrie und einige bekannte schadhafte Domains
 * Gezielt bekannte Amazon, Disney und Google Werbedomains
 
-Bewusst **nicht** kategorisch gesperrt: soziale Netzwerke, normale Shoppingseiten, Affiliate Links, Erwachsenenseiten, VPN und Messenger. Die Hauptdomains gaengiger Streaming- und Kommunikationsdienste bleiben geschuetzt.
+Kein zusaetzlicher Kategorienfilter fuer soziale Netzwerke, Shopping, Jugendschutz oder VPN. Pro++ kann Affiliate Links, einzelne Websites und Geraetefunktionen beeintraechtigen. Wichtige Basisdomains und ausgewaehlte Update-, Anmelde- und Videodienste werden vor einer direkten oder uebergeordneten Sperre geschuetzt. Die Kompatibilitaet ist nicht garantiert.
 
 **Wichtige Grenze:** DNS Filter koennen keine Werbung entfernen, die ueber dieselbe Domain wie der Film / das Video ausgeliefert wird. Das betrifft besonders Prime Video, Disney+ und YouTube.
 
 ## Einrichten
 
-FRITZ!Box: **Heimnetz > Netzwerk > Netzwerkeinstellungen > Erweiterte Netzwerkeinstellungen > DNS-Filter**. DNS Filter aktivieren, *Filterliste hinzufuegen* und die obige RAW Adresse eintragen. Die FRITZ!Box ruft die Datei in ihren Aktualisierungsintervallen ab. Es ist weder AdGuard DNS noch ein Pi-hole erforderlich.
+FRITZ!Box: **Internet > Filter > DNS-Filter** (je nach FRITZ!OS). DNS Filter aktivieren, *Filterliste hinzufuegen* und die obige RAW Adresse eintragen. Die FRITZ!Box ruft die Datei in ihren Aktualisierungsintervallen ab. Es ist weder AdGuard DNS noch ein Pi-hole erforderlich.
 
 ## Wartung
 
-Die Liste wird aus zwei zurueckhaltenden, regelmaessig gepflegten Quellen mit entferntem Duplikatbestand erstellt:
+Die Liste wird aus drei strengeren, regelmaessig gepflegten Quellen mit entferntem Duplikatbestand erstellt:
 
-* [HaGeZi Multi Light](https://github.com/hagezi/dns-blocklists) (GPL-3.0)
-* [OISD Small](https://oisd.nl/) ([GitHub](https://github.com/sjhgvr/oisd), GPL-3.0)
+* [HaGeZi Multi Pro++ Mini](https://github.com/hagezi/dns-blocklists) (GPL-3.0): strenger, groessenoptimierter Schutz, auch gegen viele native Geraetetracker.
+* [OISD Big](https://oisd.nl/) ([GitHub](https://github.com/sjhgvr/oisd), GPL-3.0): breitere Werbe-, Tracking- und Schadsoftwareabdeckung.
+* [HaGeZi Native Amazon](https://github.com/hagezi/dns-blocklists): Amazon Geraetetracker und spezielle Videoanzeigen, mit lokalen Ausnahmen.
 
-Beide enthalten bereits Regeln aus zahlreichen weiteren Projekten. Die aggressiven Pro++, Ultimate, Jugendschutz- und kategorischen Sperrlisten werden bewusst nicht zusammengemischt.
+Die Mini-Variante begrenzt die Listengroesse gegenueber dem vollen Pro++. Die Liste kann dennoch je nach FRITZ!Box und freiem Speicher zu gross sein. Bei Problemen den vorherigen Commit als voruebergehende Filteradresse verwenden. Ultimate und kategorische Sperrlisten werden nicht zusaetzlich geladen.
 
 * `custom-domains.txt`: zusaetzliche bekannte Werbe- und Trackingdomains
 * `ausnahmen.txt`: Domains, die nicht blockiert werden duerfen
-* `scripts/aktualisieren.py`: fuehrt beide Listen zusammen, validiert Domains und entfernt Duplikate
+* `scripts/aktualisieren.py`: fuehrt alle drei Listen zusammen, validiert Domains und entfernt Duplikate
 * `.github/workflows/update-filterlist.yml`: fuehrt die Aktualisierung taeglich in GitHub Actions aus
 
 Bei fehlgeschlagenem Download oder stark abweichender Groesse ueberschreibt der Generator die bisherige Liste nicht. Wenn GitHub Actions deaktiviert oder gesperrt sind, erfolgt die Aktualisierung nicht automatisch.
